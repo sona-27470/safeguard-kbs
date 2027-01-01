@@ -1,0 +1,720 @@
+{
+  "questions": [
+    {
+      "id": "B01",
+      "section": "Immediate Safety",
+      "block_type": "multi",
+      "prompt": "Which indicators are present in the fictional scenario?",
+      "why": "Collects facts used by the original high-priority combinations. Each selected item is an independent Boolean fact.",
+      "options": [
+        {
+          "fact": "weapon_present",
+          "label": "Weapon access is reported"
+        },
+        {
+          "fact": "strangulation_occurred",
+          "label": "History of strangulation is reported"
+        },
+        {
+          "fact": "threatened_to_kill",
+          "label": "A death threat is reported"
+        },
+        {
+          "fact": "abuser_threatens_suicide",
+          "label": "Partner threatens self-harm if the character leaves"
+        },
+        {
+          "fact": "protection_order_violated",
+          "label": "Violation of a protection order is reported"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B02",
+      "section": "Immediate Safety",
+      "block_type": "binary",
+      "prompt": "Has the fictional character recently separated or planned to leave?",
+      "why": "Adds the separation fact used in several conjunctions, so the engine can demonstrate how context changes a proof.",
+      "options": [
+        {
+          "fact": "recently_separated",
+          "label": "Yes"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B03",
+      "section": "Physical and Sexual Violence",
+      "block_type": "multi",
+      "prompt": "Which behaviours are reported in the fictional scenario?",
+      "why": "Collects distinct behaviour facts used in standalone and combination rules.",
+      "options": [
+        {
+          "fact": "physical_abuse",
+          "label": "Physical violence is reported"
+        },
+        {
+          "fact": "sexual_abuse",
+          "label": "Forced or coerced sexual acts are reported"
+        },
+        {
+          "fact": "violence_in_pregnancy",
+          "label": "Violence during pregnancy is reported"
+        },
+        {
+          "fact": "harm_to_pets",
+          "label": "Harm or threats toward pets are reported"
+        },
+        {
+          "fact": "threatens_children",
+          "label": "Threats involving children are reported"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B04",
+      "section": "Physical and Sexual Violence",
+      "block_type": "scale",
+      "prompt": "Rate the frequency of physical violence in the fictional scenario.",
+      "why": "Converts an integer into a frequency category. Zero maps to an explicit absence fact, not low-frequency violence.",
+      "options": [],
+      "scale_facts": {
+        "low": "violence_infrequent",
+        "medium": "violence_frequent",
+        "high": "violence_very_frequent",
+        "none": "violence_frequency_none"
+      },
+      "scale_var": "violence_frequency"
+    },
+    {
+      "id": "B05",
+      "section": "Physical and Sexual Violence",
+      "block_type": "scale",
+      "prompt": "Rate the severity of physical violence in the fictional scenario.",
+      "why": "Converts an integer into a severity category. Zero is distinct from a positive low rating.",
+      "options": [],
+      "scale_facts": {
+        "low": "violence_mild",
+        "medium": "violence_moderate",
+        "high": "violence_severe",
+        "none": "violence_severity_none"
+      },
+      "scale_var": "violence_severity"
+    },
+    {
+      "id": "B06",
+      "section": "Coercive Control",
+      "block_type": "multi",
+      "prompt": "Which controlling behaviours are reported?",
+      "why": "Collects observable control and surveillance behaviours for combination rules.",
+      "options": [
+        {
+          "fact": "isolates_from_support",
+          "label": "Isolation from family or friends"
+        },
+        {
+          "fact": "controls_finances",
+          "label": "Control over household finances"
+        },
+        {
+          "fact": "prevents_employment",
+          "label": "Prevention of employment or independent income"
+        },
+        {
+          "fact": "monitors_communications",
+          "label": "Monitoring communications or location without consent"
+        },
+        {
+          "fact": "follows_or_stalks",
+          "label": "Stalking or unwanted following"
+        },
+        {
+          "fact": "immigration_threat",
+          "label": "Threats involving immigration status"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B07",
+      "section": "Coercive Control",
+      "block_type": "scale",
+      "prompt": "Rate the partner’s jealousy or possessiveness in the fictional scenario.",
+      "why": "Converts a rating into mutually exclusive categories used by the rule base.",
+      "options": [],
+      "scale_facts": {
+        "low": "jealousy_low",
+        "medium": "jealousy_moderate",
+        "high": "jealousy_extreme"
+      },
+      "scale_var": "jealousy_level"
+    },
+    {
+      "id": "B08",
+      "section": "Coercive Control",
+      "block_type": "scale",
+      "prompt": "Rate the level of control over the character’s decisions and freedom.",
+      "why": "Converts a rating into mutually exclusive categories used by the rule base.",
+      "options": [],
+      "scale_facts": {
+        "low": "control_low",
+        "medium": "control_moderate",
+        "high": "control_high"
+      },
+      "scale_var": "control_level"
+    },
+    {
+      "id": "B09",
+      "section": "Emotional and Verbal Abuse",
+      "block_type": "multi",
+      "prompt": "Which emotional or verbal behaviours are reported?",
+      "why": "Provides behavioural facts for emotional-abuse rules and the observation summary.",
+      "options": [
+        {
+          "fact": "verbal_degradation",
+          "label": "Regular humiliation or insults"
+        },
+        {
+          "fact": "threats_to_harm",
+          "label": "Threats of physical harm"
+        },
+        {
+          "fact": "severe_emotional_abuse",
+          "label": "Ongoing severe emotional abuse"
+        },
+        {
+          "fact": "victim_self_harm_ideation",
+          "label": "Character reports thoughts of self-harm"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B10",
+      "section": "Context and History",
+      "block_type": "multi",
+      "prompt": "Which contextual factors are reported?",
+      "why": "Collects contextual and observable behaviour facts used by the rules; diagnosis is not used as a proxy for violence.",
+      "options": [
+        {
+          "fact": "partner_substance_abuse",
+          "label": "Partner substance misuse is reported"
+        },
+        {
+          "fact": "prior_police_contact",
+          "label": "Previous police involvement is reported"
+        },
+        {
+          "fact": "children_witness_abuse",
+          "label": "Children witness abuse"
+        },
+        {
+          "fact": "abuse_getting_worse",
+          "label": "Escalation is reported"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    },
+    {
+      "id": "B11",
+      "section": "Context and History",
+      "block_type": "scale",
+      "prompt": "Rate the fictional character’s reported fear.",
+      "why": "Converts a fictional character’s fear rating into mutually exclusive categories.",
+      "options": [],
+      "scale_facts": {
+        "low": "fear_low",
+        "medium": "fear_moderate",
+        "high": "fear_high"
+      },
+      "scale_var": "fear_level"
+    },
+    {
+      "id": "B12",
+      "section": "Protective Factors",
+      "block_type": "multi",
+      "prompt": "Which support factors are present in the fictional scenario?",
+      "why": "Adds the original coursework protective factors. They contribute to the demonstration arithmetic but never establish safety.",
+      "options": [
+        {
+          "fact": "has_safety_plan",
+          "label": "A safety plan is reported"
+        },
+        {
+          "fact": "has_support_network",
+          "label": "A trusted support network is reported"
+        },
+        {
+          "fact": "protection_order_in_place",
+          "label": "A protection order is reported"
+        }
+      ],
+      "scale_facts": {},
+      "scale_var": ""
+    }
+  ],
+  "rules": {
+    "R01": {
+      "id": "R01",
+      "priority": 1,
+      "weight": 10.0,
+      "rule_type": "danger",
+      "conditions": [
+        "weapon_present",
+        "strangulation_occurred"
+      ],
+      "label": "CRITICAL — Weapon present combined with strangulation history",
+      "confidence": 0.97
+    },
+    "R02": {
+      "id": "R02",
+      "priority": 1,
+      "weight": 9.5,
+      "rule_type": "danger",
+      "conditions": [
+        "threatened_to_kill",
+        "weapon_present"
+      ],
+      "label": "CRITICAL — Death threat combined with weapon access",
+      "confidence": 0.95
+    },
+    "R03": {
+      "id": "R03",
+      "priority": 1,
+      "weight": 9.8,
+      "rule_type": "danger",
+      "conditions": [
+        "recently_separated",
+        "threatened_to_kill"
+      ],
+      "label": "CRITICAL — Death threat at the point of separation",
+      "confidence": 0.96
+    },
+    "R04": {
+      "id": "R04",
+      "priority": 1,
+      "weight": 9.3,
+      "rule_type": "danger",
+      "conditions": [
+        "strangulation_occurred",
+        "recently_separated"
+      ],
+      "label": "CRITICAL — Strangulation history at point of separation",
+      "confidence": 0.94
+    },
+    "R05": {
+      "id": "R05",
+      "priority": 1,
+      "weight": 9.0,
+      "rule_type": "danger",
+      "conditions": [
+        "protection_order_violated",
+        "weapon_present"
+      ],
+      "label": "CRITICAL — Protection order violated with weapon in the home",
+      "confidence": 0.93
+    },
+    "R06": {
+      "id": "R06",
+      "priority": 2,
+      "weight": 7.0,
+      "rule_type": "danger",
+      "conditions": [
+        "violence_severe",
+        "abuse_getting_worse"
+      ],
+      "label": "HIGH — Severe violence that is actively escalating",
+      "confidence": 0.9
+    },
+    "R07": {
+      "id": "R07",
+      "priority": 2,
+      "weight": 6.5,
+      "rule_type": "danger",
+      "conditions": [
+        "violence_very_frequent",
+        "physical_abuse"
+      ],
+      "label": "HIGH — Confirmed physical violence occurring very frequently",
+      "confidence": 0.88
+    },
+    "R08": {
+      "id": "R08",
+      "priority": 2,
+      "weight": 7.5,
+      "rule_type": "danger",
+      "conditions": [
+        "strangulation_occurred"
+      ],
+      "label": "HIGH — Strangulation has occurred (standalone serious indicator)",
+      "confidence": 0.92
+    },
+    "R09": {
+      "id": "R09",
+      "priority": 2,
+      "weight": 6.0,
+      "rule_type": "danger",
+      "conditions": [
+        "violence_in_pregnancy"
+      ],
+      "label": "HIGH — Violence has occurred during pregnancy",
+      "confidence": 0.89
+    },
+    "R10": {
+      "id": "R10",
+      "priority": 2,
+      "weight": 6.5,
+      "rule_type": "danger",
+      "conditions": [
+        "sexual_abuse",
+        "control_high"
+      ],
+      "label": "HIGH — Sexual abuse combined with extreme controlling behaviour",
+      "confidence": 0.87
+    },
+    "R11": {
+      "id": "R11",
+      "priority": 2,
+      "weight": 5.5,
+      "rule_type": "danger",
+      "conditions": [
+        "abuser_threatens_suicide",
+        "recently_separated"
+      ],
+      "label": "HIGH — Abuser threatens suicide at point of separation",
+      "confidence": 0.84
+    },
+    "R12": {
+      "id": "R12",
+      "priority": 3,
+      "weight": 4.5,
+      "rule_type": "danger",
+      "conditions": [
+        "physical_abuse",
+        "fear_high"
+      ],
+      "label": "MODERATE-HIGH — Physical abuse with high subjective fear",
+      "confidence": 0.85
+    },
+    "R13": {
+      "id": "R13",
+      "priority": 3,
+      "weight": 4.0,
+      "rule_type": "danger",
+      "conditions": [
+        "isolates_from_support",
+        "controls_finances",
+        "control_high"
+      ],
+      "label": "MODERATE — Full coercive control triad active",
+      "confidence": 0.83
+    },
+    "R14": {
+      "id": "R14",
+      "priority": 3,
+      "weight": 4.0,
+      "rule_type": "danger",
+      "conditions": [
+        "partner_substance_abuse",
+        "physical_abuse"
+      ],
+      "label": "MODERATE — Substance abuse combined with confirmed physical violence",
+      "confidence": 0.82
+    },
+    "R15": {
+      "id": "R15",
+      "priority": 3,
+      "weight": 3.5,
+      "rule_type": "danger",
+      "conditions": [
+        "jealousy_extreme",
+        "monitors_communications"
+      ],
+      "label": "MODERATE — Extreme jealousy combined with active surveillance",
+      "confidence": 0.8
+    },
+    "R16": {
+      "id": "R16",
+      "priority": 3,
+      "weight": 4.0,
+      "rule_type": "danger",
+      "conditions": [
+        "threats_to_harm",
+        "prior_police_contact"
+      ],
+      "label": "MODERATE — Ongoing threats with an established police record",
+      "confidence": 0.81
+    },
+    "R17": {
+      "id": "R17",
+      "priority": 3,
+      "weight": 4.5,
+      "rule_type": "danger",
+      "conditions": [
+        "threatens_children"
+      ],
+      "label": "MODERATE-HIGH — Children are being directly threatened",
+      "confidence": 0.88
+    },
+    "R18": {
+      "id": "R18",
+      "priority": 3,
+      "weight": 4.0,
+      "rule_type": "danger",
+      "conditions": [
+        "abuse_getting_worse",
+        "fear_moderate"
+      ],
+      "label": "MODERATE — Escalating abuse with reported moderate fear",
+      "confidence": 0.79
+    },
+    "R19": {
+      "id": "R19",
+      "priority": 3,
+      "weight": 4.5,
+      "rule_type": "danger",
+      "conditions": [
+        "severe_emotional_abuse",
+        "victim_self_harm_ideation"
+      ],
+      "label": "MODERATE — Severe emotional abuse causing self-harm ideation",
+      "confidence": 0.86
+    },
+    "R20": {
+      "id": "R20",
+      "priority": 3,
+      "weight": 3.5,
+      "rule_type": "danger",
+      "conditions": [
+        "violence_frequent",
+        "violence_moderate"
+      ],
+      "label": "MODERATE — Moderate violence occurring frequently",
+      "confidence": 0.78
+    },
+    "R21": {
+      "id": "R21",
+      "priority": 3,
+      "weight": 3.5,
+      "rule_type": "danger",
+      "conditions": [
+        "follows_or_stalks",
+        "physical_abuse"
+      ],
+      "label": "MODERATE — Stalking behaviour combined with physical violence",
+      "confidence": 0.82
+    },
+    "R22": {
+      "id": "R22",
+      "priority": 3,
+      "weight": 3.0,
+      "rule_type": "danger",
+      "conditions": [
+        "threats_to_harm",
+        "physical_abuse"
+      ],
+      "label": "MODERATE — Reported threats of harm with physical violence",
+      "confidence": 0.77
+    },
+    "R23": {
+      "id": "R23",
+      "priority": 3,
+      "weight": 3.0,
+      "rule_type": "danger",
+      "conditions": [
+        "harm_to_pets",
+        "physical_abuse"
+      ],
+      "label": "MODERATE — Harm to pets combined with physical violence",
+      "confidence": 0.76
+    },
+    "R24": {
+      "id": "R24",
+      "priority": 4,
+      "weight": 2.5,
+      "rule_type": "danger",
+      "conditions": [
+        "verbal_degradation",
+        "control_moderate"
+      ],
+      "label": "LOW — Verbal degradation with moderate controlling behaviour",
+      "confidence": 0.72
+    },
+    "R25": {
+      "id": "R25",
+      "priority": 4,
+      "weight": 2.0,
+      "rule_type": "danger",
+      "conditions": [
+        "jealousy_moderate",
+        "monitors_communications"
+      ],
+      "label": "LOW — Moderate jealousy with active surveillance behaviour",
+      "confidence": 0.7
+    },
+    "R26": {
+      "id": "R26",
+      "priority": 4,
+      "weight": 2.5,
+      "rule_type": "danger",
+      "conditions": [
+        "partner_substance_abuse",
+        "fear_moderate"
+      ],
+      "label": "LOW-MODERATE — Partner substance abuse with reported fear",
+      "confidence": 0.73
+    },
+    "R27": {
+      "id": "R27",
+      "priority": 4,
+      "weight": 2.5,
+      "rule_type": "danger",
+      "conditions": [
+        "immigration_threat"
+      ],
+      "label": "LOW-MODERATE — Immigration status used as a control mechanism",
+      "confidence": 0.74
+    },
+    "R28": {
+      "id": "R28",
+      "priority": 4,
+      "weight": 2.0,
+      "rule_type": "danger",
+      "conditions": [
+        "prevents_employment",
+        "isolates_from_support"
+      ],
+      "label": "LOW-MODERATE — Employment prevention combined with social isolation",
+      "confidence": 0.71
+    },
+    "R29": {
+      "id": "R29",
+      "priority": 4,
+      "weight": 2.0,
+      "rule_type": "danger",
+      "conditions": [
+        "children_witness_abuse"
+      ],
+      "label": "LOW-MODERATE — Children are witnessing abuse in the household",
+      "confidence": 0.76
+    },
+    "R30": {
+      "id": "R30",
+      "priority": 4,
+      "weight": 1.5,
+      "rule_type": "danger",
+      "conditions": [
+        "violence_infrequent",
+        "violence_mild",
+        "verbal_degradation"
+      ],
+      "label": "LOW — Infrequent mild physical violence with verbal abuse",
+      "confidence": 0.65
+    },
+    "R31": {
+      "id": "R31",
+      "priority": 4,
+      "weight": 1.5,
+      "rule_type": "danger",
+      "conditions": [
+        "jealousy_low",
+        "control_low",
+        "threats_to_harm"
+      ],
+      "label": "LOW — Threats to harm despite low control and jealousy levels",
+      "confidence": 0.64
+    },
+    "R32": {
+      "id": "R32",
+      "priority": 4,
+      "weight": 1.0,
+      "rule_type": "danger",
+      "conditions": [
+        "fear_low",
+        "partner_substance_abuse",
+        "verbal_degradation"
+      ],
+      "label": "LOW — Early warning pattern: substance abuse with verbal abuse",
+      "confidence": 0.6
+    },
+    "R33": {
+      "id": "R33",
+      "priority": 1,
+      "weight": 9.2,
+      "rule_type": "danger",
+      "conditions": [
+        "weapon_present",
+        "recently_separated"
+      ],
+      "label": "CRITICAL — Weapon in the home at the point of separation",
+      "confidence": 0.93
+    },
+    "R34": {
+      "id": "R34",
+      "priority": 2,
+      "weight": 5.5,
+      "rule_type": "danger",
+      "conditions": [
+        "isolates_from_support",
+        "controls_finances",
+        "prevents_employment"
+      ],
+      "label": "HIGH — Complete economic and social entrapment",
+      "confidence": 0.82
+    },
+    "R35": {
+      "id": "R35",
+      "priority": 3,
+      "weight": 3.8,
+      "rule_type": "danger",
+      "conditions": [
+        "fear_high",
+        "abuse_getting_worse"
+      ],
+      "label": "MODERATE — High subjective fear with confirmed escalation",
+      "confidence": 0.76
+    },
+    "P01": {
+      "id": "P01",
+      "priority": 5,
+      "weight": -2.5,
+      "rule_type": "protective",
+      "conditions": [
+        "has_safety_plan"
+      ],
+      "label": "PROTECTIVE — A safety plan is already in place",
+      "confidence": 0.8
+    },
+    "P02": {
+      "id": "P02",
+      "priority": 5,
+      "weight": -2.0,
+      "rule_type": "protective",
+      "conditions": [
+        "has_support_network"
+      ],
+      "label": "PROTECTIVE — A support network is available",
+      "confidence": 0.75
+    },
+    "P03": {
+      "id": "P03",
+      "priority": 5,
+      "weight": -1.5,
+      "rule_type": "protective",
+      "conditions": [
+        "protection_order_in_place"
+      ],
+      "label": "PROTECTIVE — A legal protection order is in place",
+      "confidence": 0.7
+    }
+  }
+}
